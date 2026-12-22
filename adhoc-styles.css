@@ -117,9 +117,9 @@ nav.scrolled {
   box-shadow: var(--shadow-xs);
 }
 
-/* Logo oficial (Desing/logo/adhoc-logo.svg): corchetes siempre en lima, palabra en tinta o blanco */
+/* Logo oficial con LEGAL abajo (Desing/logo/adhoc-logo-legal.svg): corchetes siempre en lima, texto en tinta o blanco */
 .nav-logo { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.logo { display: block; width: auto; height: 22px; }
+.logo { display: block; width: auto; height: 42px; }
 .logo .br { fill: #E8F55A; }
 .logo .wm-txt { fill: #14160f; }
 html[data-theme="dark"] .logo .wm-txt { fill: #fff; }
@@ -424,8 +424,7 @@ section { padding: clamp(5rem, 9vw, 9rem) var(--pad-x); }
 @keyframes fnlSlide { from { transform: translateY(18px) scale(0.992); } to { transform: translateY(0) scale(1); } }
 .fnl .card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); padding: clamp(1.5rem, 4vw, 2.4rem); }
 .fnl .brand { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.3rem; }
-.fnl .brand .logo { height: 21px; }
-.fnl .brand .legal-tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); }
+.fnl .brand .logo { height: 38px; }
 .fnl .eyebrow { margin-bottom: 0; }
 .fnl .q-title { font-size: clamp(1.25rem, 3.4vw, 1.55rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; color: var(--black); }
 .fnl .q-sub { margin-top: 0.5rem; color: var(--gray-600); font-size: 0.95rem; }
@@ -611,13 +610,14 @@ section { padding: clamp(5rem, 9vw, 9rem) var(--pad-x); }
    FOOTER
    ============================================================ */
 footer { background: var(--ink); color: #fff; padding: clamp(2.5rem, 4vw, 3.5rem) var(--pad-x) 2.5rem; }
-footer .nav-logo { min-height: 30px; }
+footer .logo { height: 48px; }
 footer .logo .wm-txt { fill: #fff; }
 .footer-inner { max-width: var(--maxw); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 .footer-tag { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.6rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.9rem 1.75rem; align-items: center; }
 .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; display: inline-flex; }
 .footer-links a:hover { color: #fff; }
+.footer-social { display: inline-flex; align-items: center; gap: 1.4rem; }
 .footer-copy { width: 100%; text-align: center; font-size: 0.76rem; color: rgba(255,255,255,0.3); padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2.25rem; }
 
 /* ============================================================
