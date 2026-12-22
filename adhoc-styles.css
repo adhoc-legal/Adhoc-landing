@@ -1099,7 +1099,7 @@ html[data-theme="dark"] .deal-list li::before { color: var(--accent); }
 @media (max-width: 760px) { .otras-grid { grid-template-columns: 1fr; } }
 
 /* ── Asesorías (agendables) ── */
-.aseso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.6rem; }
+.aseso-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2.6rem; }
 .aseso-card {
   display: flex; flex-direction: column; gap: 0.5rem; padding: 1.6rem 1.5rem;
   background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
@@ -1120,7 +1120,8 @@ html[data-theme="dark"] .aseso-price { color: var(--accent); }
 .aseso-cta:hover .arr { transform: translateX(4px); }
 html[data-theme="dark"] .aseso-dur,
 html[data-theme="dark"] .aseso-cta { color: var(--accent); }
-@media (max-width: 760px) { .aseso-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1080px) { .aseso-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .aseso-grid { grid-template-columns: 1fr; } }
 
 /* ── Página de estado de pago (pago-rechazado.html) ── */
 .pago-estado { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 2rem var(--pad-x); background: var(--white); }
