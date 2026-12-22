@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://adhoclegal.cl/blog/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -75,6 +75,12 @@
   <url>
     <loc>https://adhoclegal.cl/blog/filtracion-de-datos-brecha-seguridad-ley-21719.html</loc>
     <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adhoclegal.cl/blog/plan-cumplimiento-ley-21719-octubre-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
