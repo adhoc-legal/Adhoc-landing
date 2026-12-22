@@ -1316,3 +1316,13 @@ html[data-theme="dark"] .area-fila:hover .area-num, html[data-theme="dark"] .are
   .area-nueva { margin: 0.3rem 0 0; display: table; }
   .why-cifras { gap: 1rem 1.4rem; }
 }
+
+/* Equipo: especialidades de cada abogado */
+.team-esp { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.35rem 0 1.2rem; padding: 0; }
+.team-esp li {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+  padding: 0.3rem 0.8rem; border-radius: 50px;
+  background: var(--white); color: var(--gray-700); border: 1px solid var(--gray-200);
+  transition: background 0.25s, border-color 0.25s;
+}
+.team-card:hover .team-esp li { background: var(--accent-soft); border-color: transparent; }
