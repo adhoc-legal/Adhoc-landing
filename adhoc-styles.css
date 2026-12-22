@@ -1115,6 +1115,12 @@ html[data-theme="dark"] .deal-list li::before { color: var(--accent); }
 .aseso-price { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--accent-ink); letter-spacing: -0.02em; margin-top: 0.4rem; }
 .aseso-cur { font-size: 0.7rem; font-weight: 600; color: var(--gray-500); letter-spacing: 0.04em; }
 html[data-theme="dark"] .aseso-price { color: var(--accent); }
+html[data-theme="dark"] .team-role,
+html[data-theme="dark"] .contact-ico,
+html[data-theme="dark"] .contact-item .label { color: var(--accent); }
+/* caja de llamado de los artículos del blog */
+html[data-theme="dark"] body .cta-box p { color: rgba(255,255,255,0.74); }
+html[data-theme="dark"] body .cta-box a.cta-btn { color: #14160f; }
 .aseso-cta { margin-top: 0.5rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
 .aseso-cta .arr { transition: transform 0.25s var(--ease); }
 .aseso-cta:hover .arr { transform: translateX(4px); }
