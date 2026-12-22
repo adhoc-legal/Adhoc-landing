@@ -1230,3 +1230,89 @@ a.service-card { display: block; text-decoration: none; color: inherit; }
   .area-lead { grid-template-columns: 1fr; }
   .area-lead-photo { max-width: 240px; }
 }
+
+/* ============================================================
+   REDISEÑO B · "Para quién trabajamos" (dic 2026)
+   Inicio con tira de fotos de clientes, áreas en lista con foto
+   y banda oscura "Hablas directo con tu abogado".
+   ============================================================ */
+#hero.hero-b { min-height: auto; flex-direction: column; align-items: center; padding-bottom: 0; }
+.hero-tira {
+  position: relative; z-index: 1; width: 100%; max-width: 1120px;
+  margin-top: clamp(2.8rem, 5vw, 4.2rem);
+  display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 1rem; align-items: end;
+}
+.hero-tira figure { position: relative; margin: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; background: var(--gray-100); }
+.hero-tira img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 3.4; object-fit: cover; }
+.hero-tira figure:nth-child(2) img { aspect-ratio: 3 / 3.9; }
+.hero-tira figcaption {
+  position: absolute; left: 1rem; bottom: 1rem;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: #fff; color: #14160f; font-size: 0.82rem; font-weight: 600;
+  padding: 0.5rem 1rem; border-radius: 50px; box-shadow: var(--shadow-sm);
+}
+.hero-tira figcaption::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 2px #383700; }
+
+/* Áreas en lista */
+#servicios.areas-b { background: var(--white); border-top: 1px solid var(--gray-100); }
+.areas-lista { border-bottom: 1px solid var(--gray-200); }
+.area-fila {
+  display: grid; grid-template-columns: 148px 3.4rem minmax(0, 0.9fr) minmax(0, 1.35fr) 26px;
+  gap: 1.5rem; align-items: center;
+  padding: 1.1rem 1rem; margin: 0 -1rem;
+  border-top: 1px solid var(--gray-200);
+  text-decoration: none; color: inherit;
+  transition: background 0.3s var(--ease);
+}
+.area-foto {
+  display: block; width: 148px; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius-sm); background: var(--gray-100);
+  filter: grayscale(1) contrast(1.03); transition: filter 0.5s var(--ease);
+}
+.area-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--gray-200); transition: color 0.35s; }
+.area-txt { display: contents; }
+.area-titulo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: var(--black); }
+.area-desc { font-size: 0.9rem; line-height: 1.65; color: var(--gray-600); }
+.area-flecha { width: 22px; height: 22px; color: var(--gray-400); transition: transform 0.3s var(--ease), color 0.3s; }
+.area-nueva {
+  display: inline-block; vertical-align: middle; margin-left: 0.5rem;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.28rem 0.7rem; border-radius: 50px; background: var(--accent); color: #383700;
+}
+.area-fila:hover, .area-fila:focus-visible { background: var(--gray-50); }
+.area-fila:hover .area-foto, .area-fila:focus-visible .area-foto { filter: none; }
+.area-fila:hover .area-num, .area-fila:focus-visible .area-num { color: var(--accent-ink); }
+.area-fila:hover .area-flecha, .area-fila:focus-visible .area-flecha { color: var(--black); transform: translateX(4px); }
+html[data-theme="dark"] .area-fila:hover .area-num, html[data-theme="dark"] .area-fila:focus-visible .area-num { color: var(--accent); }
+
+/* Banda oscura: trato directo */
+.why-equipo { display: flex; margin-top: 2rem; }
+.why-equipo img {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 20%;
+  border: 3px solid var(--ink); margin-left: -12px; filter: grayscale(1);
+}
+.why-equipo img:first-child { margin-left: 0; }
+.why-cifras { display: flex; flex-wrap: wrap; gap: 1.2rem 2.6rem; margin-top: 2rem; }
+.why-cifras b { display: block; font-family: var(--font-display); font-size: clamp(2.1rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+.why-cifras span { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+@media (max-width: 1100px) {
+  .area-fila { grid-template-columns: 128px minmax(0, 0.9fr) minmax(0, 1.3fr) 24px; }
+  .area-foto { width: 128px; }
+  .area-num { display: none; }
+}
+@media (max-width: 760px) {
+  .hero-tira { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .hero-tira figure:nth-child(3) { display: none; }
+  .hero-tira figcaption { left: 0.7rem; bottom: 0.7rem; font-size: 0.74rem; padding: 0.4rem 0.8rem; }
+  .area-fila { grid-template-columns: 92px minmax(0, 1fr) 20px; gap: 0.95rem; padding: 0.95rem 0.5rem; margin: 0 -0.5rem; }
+  .area-foto { width: 92px; }
+  .area-txt { display: block; }
+  .area-titulo { font-size: 1.06rem; }
+  .area-desc {
+    font-size: 0.82rem; line-height: 1.5; margin-top: 0.25rem;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .area-nueva { margin: 0.3rem 0 0; display: table; }
+  .why-cifras { gap: 1rem 1.4rem; }
+}
