@@ -127,7 +127,7 @@
     var tabs = document.querySelectorAll('.qtab');
     if (!panel || !tabs.length) return;
     var FACTS = [
-      { n: '01', h: 'Chile estrena su "GDPR"', p: 'La Ley 21.719 reemplaza a la antigua Ley 19.628 y eleva la exigencia para cualquier empresa que trate datos personales.', t: ['GDPR chileno', 'Reemplaza la Ley 19.628'] },
+      { n: '01', h: 'Nueva ley de datos personales', p: 'La Ley 21.719 reemplaza a la antigua Ley 19.628 y eleva la exigencia para cualquier empresa que trate datos personales.', t: ['GDPR chileno', 'Reemplaza la Ley 19.628'] },
       { n: '02', h: 'Aplica a casi todas las empresas', p: 'Cualquiera que recopile datos de clientes, usuarios o trabajadores: e-commerce, apps, clínicas, fintech y pymes, sin importar el tamaño.', t: ['E-commerce', 'Apps', 'Pymes', 'Salud'] },
       { n: '03', h: 'Multas de hasta 20.000 UTM', p: 'Las infracciones más graves llegan a cerca de $1.400 millones. En caso de reincidencia, hasta el 4% de tus ingresos anuales.', t: ['Hasta 20.000 UTM', 'Reincidencia: 4% de ingresos'] },
       { n: '04', h: 'Rige desde el 15 de octubre de 2027', p: 'La Ley 21.855, publicada el 23 de noviembre de 2026, movió la fecha original del 1 de diciembre de 2026. Se movió la fecha, no la ley: en los primeros 12 meses la Agencia podrá sancionar a las pymes con amonestación escrita en vez de multa.', t: ['15 de octubre de 2027', 'Ley 21.855', 'Ventana pyme: 12 meses'] }
