@@ -1326,3 +1326,59 @@ html[data-theme="dark"] .area-fila:hover .area-num, html[data-theme="dark"] .are
   transition: background 0.25s, border-color 0.25s;
 }
 .team-card:hover .team-esp li { background: var(--accent-soft); border-color: transparent; }
+
+/* ============================================================
+   DERECHO + TECNOLOGÍA (sección oscura del inicio)
+   ============================================================ */
+#tecnologia { background: var(--ink); color: #fff; }
+.tec-top { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+#tecnologia .section-title { color: #fff; }
+.tec-acento { font-family: var(--font-serif); font-style: italic; color: var(--accent); }
+.tec-lede { margin-top: 1.5rem; max-width: 46ch; font-size: 1.08rem; line-height: 1.75; color: rgba(255,255,255,0.72); }
+.tec-btns { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
+.tec-btn-borde { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.28); }
+.tec-btn-borde:hover { background: #fff; color: #14160f; border-color: #fff; transform: translateY(-2px); }
+
+.tec-editor { background: #1c1f16; border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.35); }
+.ed-barra { display: flex; align-items: center; gap: 0.45rem; padding: 0.95rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.ed-barra b { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.16); }
+.ed-barra b:first-child { background: var(--accent); }
+.ed-barra span { margin-left: 0.6rem; font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.6); }
+.ed-cuerpo { padding: 1.1rem 0 1.3rem; }
+.ed-l { display: grid; grid-template-columns: 1.4rem 8.2rem minmax(0, 1fr) 18px; gap: 0.9rem; align-items: center; padding: 0.55rem 1.2rem; font-size: 0.92rem; line-height: 1.4; }
+.ed-com { grid-template-columns: 1.4rem minmax(0, 1fr); color: rgba(255,255,255,0.55); }
+.ed-l i { font-style: normal; font-size: 0.78rem; text-align: right; color: rgba(255,255,255,0.32); font-variant-numeric: tabular-nums; }
+.ed-k { color: rgba(255,255,255,0.62); }
+.ed-v { color: #fff; font-weight: 500; }
+.ed-v mark { background: var(--accent); color: #14160f; padding: 0.12em 0.4em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ed-ok { width: 18px; height: 18px; color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .tec-editor.in .ed-l { animation: edLinea 0.5s var(--ease) both; }
+  .tec-editor.in .ed-l:nth-child(1) { animation-delay: 0.45s; }
+  .tec-editor.in .ed-l:nth-child(2) { animation-delay: 0.65s; }
+  .tec-editor.in .ed-l:nth-child(3) { animation-delay: 0.85s; }
+  .tec-editor.in .ed-l:nth-child(4) { animation-delay: 1.05s; }
+  .tec-editor.in .ed-l:nth-child(5) { animation-delay: 1.25s; }
+  .tec-editor.in .ed-l:nth-child(6) { animation-delay: 1.45s; }
+  .tec-editor.in .ed-l:nth-child(7) { animation-delay: 1.65s; }
+}
+@keyframes edLinea { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+.tec-rubros { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin: clamp(2.8rem, 5vw, 4rem) 0 0; padding: 0; }
+.tec-rubros li { font-size: 0.9rem; font-weight: 500; color: #fff; padding: 0.5rem 1.1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; }
+
+.tec-puntos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: clamp(2rem, 3.5vw, 2.8rem); padding-top: clamp(2rem, 3.5vw, 2.8rem); border-top: 1px solid rgba(255,255,255,0.12); }
+.tec-punto h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: #fff; margin-bottom: 0.55rem; }
+.tec-punto p { font-size: 0.94rem; line-height: 1.7; color: rgba(255,255,255,0.68); }
+
+@media (max-width: 960px) {
+  .tec-top { grid-template-columns: 1fr; }
+  .tec-puntos { grid-template-columns: 1fr; gap: 1.7rem; }
+}
+@media (max-width: 480px) {
+  .ed-l { grid-template-columns: 1.1rem minmax(0, 1fr) 18px; gap: 0.1rem 0.8rem; padding: 0.5rem 1rem; }
+  .ed-com { grid-template-columns: 1.1rem minmax(0, 1fr); }
+  .ed-k { grid-column: 2; font-size: 0.8rem; }
+  .ed-v { grid-column: 2; grid-row: 2; }
+  .ed-ok { grid-column: 3; grid-row: 1 / 3; }
+}
