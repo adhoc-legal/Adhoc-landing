@@ -30,7 +30,9 @@ button{font-family:inherit;cursor:pointer}
 }
 .topbar-inner{max-width:760px;margin:0 auto;padding:.85rem 1.25rem;display:flex;align-items:center;gap:1rem}
 .brand{font-weight:700;letter-spacing:.02em;color:var(--black);font-size:1.05rem;white-space:nowrap}
-.brand .br{color:var(--accent-deep)}
+.brand .logo{display:block;width:auto;height:20px}
+.brand .br{fill:#E8F55A}
+.brand .wm-txt{fill:#14160f}
 .progress-wrap{flex:1;display:flex;flex-direction:column;gap:.3rem}
 .progress-meta{display:flex;justify-content:space-between;font-size:.72rem;color:var(--gray-600);font-weight:500}
 .progress-track{height:7px;background:var(--gray-200);border-radius:99px;overflow:hidden}
