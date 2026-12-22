@@ -622,16 +622,20 @@ footer .nav-logo .wm-txt { color: #fff; }
 .footer-copy { width: 100%; text-align: center; font-size: 0.76rem; color: rgba(255,255,255,0.3); padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2.25rem; }
 
 /* ============================================================
-   CTA flotante (móvil)
+   Botón flotante: agendar una asesoría
    ============================================================ */
 .float-cta {
-  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: var(--z-cta);
-  display: none; align-items: center; justify-content: center; gap: 0.5rem;
-  background: var(--black); color: #fff; text-decoration: none; font-weight: 600;
-  padding: 1rem; border-radius: 50px; box-shadow: var(--shadow-lg);
-  transform: translateY(150%); transition: transform 0.4s var(--ease);
+  position: fixed; right: clamp(1rem, 2.4vw, 2rem); bottom: calc(clamp(1rem, 2.4vw, 1.8rem) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-cta);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: var(--accent); color: #14160f; text-decoration: none; font-weight: 600; font-size: 0.98rem;
+  padding: 0.95rem 1.5rem; border-radius: 50px; border: 1px solid rgba(20,22,15,0.12);
+  box-shadow: 0 12px 32px rgba(20,22,15,0.24);
+  transform: translateY(180%); visibility: hidden;
+  transition: transform 0.4s var(--ease), visibility 0s linear 0.4s, box-shadow 0.25s var(--ease);
 }
-.float-cta.show { transform: translateY(0); }
+.float-cta.show { transform: translateY(0); visibility: visible; transition: transform 0.4s var(--ease), visibility 0s, box-shadow 0.25s var(--ease); }
+.float-cta.show:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(20,22,15,0.32); }
+@media (prefers-reduced-motion: reduce) { .float-cta, .float-cta.show { transition: none; } }
 
 /* ============================================================
    TOAST
@@ -690,7 +694,6 @@ footer .nav-logo .wm-txt { color: #fff; }
   .testimonios-grid { grid-template-columns: 1fr; }
   .contacto-layout { grid-template-columns: 1fr; gap: 2.5rem; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0.5rem; }
-  .float-cta { display: flex; }
   [data-hero="editorial"] .hero-inner { text-align: center; align-items: center; }
   [data-hero="editorial"] .hero-actions, [data-hero="editorial"] .hero-trust { justify-content: center; }
 }
@@ -869,12 +872,6 @@ html[data-theme="dark"] .form-group select:focus,
 html[data-theme="dark"] .form-group textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px oklch(from var(--accent) l c h / 0.22);
-}
-
-/* ── CTA FLOTANTE ── */
-html[data-theme="dark"] .float-cta {
-  background: var(--accent);
-  color: oklch(0.15 0.02 105);
 }
 
 /* ── TOGGLE DE TEMA ── */
@@ -1303,7 +1300,7 @@ html[data-theme="dark"] .area-fila:hover .area-num, html[data-theme="dark"] .are
 }
 @media (max-width: 760px) {
   .hero-tira { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .hero-tira figure:nth-child(3) { display: none; }
+  .hero-tira figure:nth-child(1) { display: none; }
   .hero-tira figcaption { left: 0.7rem; bottom: 0.7rem; font-size: 0.74rem; padding: 0.4rem 0.8rem; }
   .area-fila { grid-template-columns: 92px minmax(0, 1fr) 20px; gap: 0.95rem; padding: 0.95rem 0.5rem; margin: 0 -0.5rem; }
   .area-foto { width: 92px; }
