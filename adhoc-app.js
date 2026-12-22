@@ -300,10 +300,12 @@
       btn.disabled = true;
       if (errorMsg) errorMsg.textContent = '';
 
-      /* envío a Formspree */
+      /* envío a Formspree, con la página desde donde escribe (para medir qué páginas traen consultas) */
+      var datos = new FormData(form);
+      datos.append('pagina', window.location.pathname);
       fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: datos,
         headers: { Accept: 'application/json' }
       })
         .then(function (res) {
