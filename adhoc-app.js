@@ -252,15 +252,32 @@
     });
   }
 
-  /* ── CTA flotante (móvil) ── */
+  /* ── Botón flotante: agendar una asesoría ── */
   var floatCta = document.querySelector('.float-cta');
-  var contacto = document.getElementById('contacto');
+  if (!floatCta && document.querySelector('.footer-inner')) {
+    /* el blog no lo trae en su HTML: se agrega aquí */
+    floatCta = document.createElement('a');
+    floatCta.className = 'float-cta';
+    floatCta.href = '/#asesoria';
+    floatCta.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></svg>Agenda una asesoría';
+    document.body.appendChild(floatCta);
+  }
   if (floatCta) {
-    window.addEventListener('scroll', function () {
-      var pastHero = window.scrollY > window.innerHeight * 0.8;
-      var inContacto = contacto && contacto.getBoundingClientRect().top < window.innerHeight * 0.9;
-      floatCta.classList.toggle('show', pastHero && !inContacto);
-    }, { passive: true });
+    var enPantalla = function (id) {
+      var el = document.getElementById(id);
+      if (!el) return false;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.75 && r.bottom > window.innerHeight * 0.25;
+    };
+    var verBoton = function () {
+      var contacto = document.getElementById('contacto') || document.querySelector('footer');
+      var pastHero = window.scrollY > window.innerHeight * 0.6;
+      var alFinal = contacto && contacto.getBoundingClientRect().top < window.innerHeight * 0.9;
+      floatCta.classList.toggle('show', pastHero && !alFinal && !enPantalla('asesoria') && !enPantalla('evaluacion'));
+    };
+    window.addEventListener('scroll', verBoton, { passive: true });
+    window.addEventListener('resize', verBoton, { passive: true });
+    verBoton();
   }
 
   /* ── FORM: validación + envío real vía Formspree ── */
