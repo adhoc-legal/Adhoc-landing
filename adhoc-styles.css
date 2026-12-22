@@ -117,13 +117,12 @@ nav.scrolled {
   box-shadow: var(--shadow-xs);
 }
 
-.nav-logo {
-  font-size: 1.22rem; font-weight: 700; letter-spacing: 0.04em;
-  text-decoration: none; display: inline-flex; align-items: center; gap: 0.02em;
-}
-.nav-logo .br { color: var(--accent); font-weight: 700; transition: color 0.3s var(--ease); }
-.nav-logo .wm-txt { color: var(--black); }
-.nav-logo:hover .br { color: var(--accent-deep); }
+/* Logo oficial (Desing/logo/adhoc-logo.svg): corchetes siempre en lima, palabra en tinta o blanco */
+.nav-logo { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.logo { display: block; width: auto; height: 22px; }
+.logo .br { fill: #E8F55A; }
+.logo .wm-txt { fill: #14160f; }
+html[data-theme="dark"] .logo .wm-txt { fill: #fff; }
 
 .nav-links { display: flex; gap: 2.25rem; list-style: none; align-items: center; }
 .nav-links > li > a {
@@ -425,8 +424,7 @@ section { padding: clamp(5rem, 9vw, 9rem) var(--pad-x); }
 @keyframes fnlSlide { from { transform: translateY(18px) scale(0.992); } to { transform: translateY(0) scale(1); } }
 .fnl .card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); padding: clamp(1.5rem, 4vw, 2.4rem); }
 .fnl .brand { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.3rem; }
-.fnl .brand .wm { font-size: 1.18rem; font-weight: 700; letter-spacing: 0.04em; }
-.fnl .brand .wm .br { color: var(--accent); }
+.fnl .brand .logo { height: 21px; }
 .fnl .brand .legal-tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); }
 .fnl .eyebrow { margin-bottom: 0; }
 .fnl .q-title { font-size: clamp(1.25rem, 3.4vw, 1.55rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; color: var(--black); }
@@ -613,7 +611,8 @@ section { padding: clamp(5rem, 9vw, 9rem) var(--pad-x); }
    FOOTER
    ============================================================ */
 footer { background: var(--ink); color: #fff; padding: clamp(2.5rem, 4vw, 3.5rem) var(--pad-x) 2.5rem; }
-footer .nav-logo .wm-txt { color: #fff; }
+footer .nav-logo { min-height: 30px; }
+footer .logo .wm-txt { fill: #fff; }
 .footer-inner { max-width: var(--maxw); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 .footer-tag { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.6rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.9rem 1.75rem; align-items: center; }
@@ -656,8 +655,6 @@ footer .nav-logo .wm-txt { color: #fff; }
 [data-dir="sobrio"] {
   --accent-soft: oklch(from var(--accent) 0.97 0.02 h);
 }
-[data-dir="sobrio"] .nav-logo .br { color: var(--gray-400); }
-[data-dir="sobrio"] .nav-logo:hover .br { color: var(--black); }
 [data-dir="sobrio"] .hero-title .accent { font-style: italic; }
 [data-dir="sobrio"] .hero-title .accent::before { top: auto; bottom: 0.04em; height: 0.16em; transform: scaleX(0); border-radius: 2px; }
 [data-dir="sobrio"] .hero-title.lit .accent::before { transform: scaleX(1); }
